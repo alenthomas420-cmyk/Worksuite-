@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card p-4 text-center">
+      <h3>Your free trial has ended</h3>
+      <p class="mt-2">Unlock full access forever with a one‑time payment.</p>
+      <p class="mb-3">Days remaining (if any): <span class="chip">{{ remaining }}</span></p>
+      {% if price_id %}
+      <form method="post" action="{{ url_for('stripe_checkout') }}">
+        <button class="btn btn-primary btn-lg" type="submit">Unlock via Stripe</button>
+      </form>
+      {% else %}
+      <div class="alert alert-warning mt-3">Stripe is not configured. Add STRIPE secrets in Replit.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

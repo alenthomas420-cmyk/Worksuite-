@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Contract Generator</h2>
+<div class="card p-3">
+  <form method="post" class="row g-3">
+    <div class="col-md-6"><label class="form-label">Client Name</label><input class="form-control" name="client" required></div>
+    <div class="col-md-6"><label class="form-label">Project Title</label><input class="form-control" name="project" required></div>
+    <div class="col-md-12"><label class="form-label">Scope of Work (one item per line)</label><textarea class="form-control" name="scope" rows="6" placeholder="Homepage design
+3 rounds of revisions
+Responsive layouts" required></textarea></div>
+    <div class="col-md-4"><label class="form-label">Rate / Price</label><input class="form-control" name="rate" placeholder="$1,200 fixed or $60/hr" required></div>
+    <div class="col-md-4"><label class="form-label">Payment Terms</label><input class="form-control" name="payment" value="50% upfront, 50% on delivery"></div>
+    <div class="col-md-2"><label class="form-label">Start Date</label><input class="form-control" name="start" placeholder="YYYY-MM-DD"></div>
+    <div class="col-md-2"><label class="form-label">End Date</label><input class="form-control" name="end" placeholder="YYYY-MM-DD"></div>
+    <div class="col-md-6"><label class="form-label">Your Name</label><input class="form-control" name="your_name" placeholder="Your legal name" required></div>
+    <div class="col-md-6"><label class="form-label">Client Signature (typed)</label><input class="form-control" name="client_sig" placeholder="Client name"></div>
+    <div class="col-12"><button class="btn btn-primary">Generate PDF</button></div>
+  </form>
+</div>
+<p class="small text-secondary mt-2">This is a general-starting-point contract and not legal advice. For large deals, ask a lawyer to review.</p>
+{% endblock %}

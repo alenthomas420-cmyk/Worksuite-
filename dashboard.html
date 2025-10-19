@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Dashboard</h2>
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card p-3">
+      <div class="d-flex justify-content-between"><span class="fw-bold">Health Score</span>
+        <span class="badge {% if status=='Thriving' %}bg-success{% elif status=='Stable' %}bg-warning text-dark{% else %}bg-danger{% endif %}">{{ status }}</span>
+      </div>
+      <div class="display-4 my-2">{{ score }}</div>
+      <div class="small text-secondary">Industry: {{ user.industry }}</div>
+    </div>
+  </div>
+  <div class="col-md-4"><div class="card p-3"><div class="fw-bold mb-2">Totals</div><div>Income: {{ user.currency }} {{ '%.2f'|format(ti) }}</div><div>Expenses: {{ user.currency }} {{ '%.2f'|format(te) }}</div></div></div>
+  <div class="col-md-4"><div class="card p-3"><div class="fw-bold">Quick Actions</div>
+    <a class="btn btn-primary my-2 w-100" href="{{ url_for('track', tab='income') }}">+ Add Income</a>
+    <a class="btn btn-outline-light my-1 w-100" href="{{ url_for('track', tab='expenses') }}">+ Add Expense</a>
+    <a class="btn btn-outline-light my-1 w-100" href="{{ url_for('contracts') }}">Create Contract</a>
+  </div></div>
+</div>
+
+<div class="card p-3 mt-3">
+  <div class="fw-bold mb-2">Last 3 Months</div>
+  <div class="row">
+    <div class="col-md-6">
+      <h6>Income</h6>
+      <table class="table table-sm"><thead><tr><th>Month</th><th>Amount</th></tr></thead><tbody>
+        {% for m,v in mi.items() %}<tr><td>{{ m }}</td><td>{{ user.currency }} {{ '%.2f'|format(v) }}</td></tr>{% endfor %}
+      </tbody></table>
+    </div>
+    <div class="col-md-6">
+      <h6>Expenses</h6>
+      <table class="table table-sm"><thead><tr><th>Month</th><th>Amount</th></tr></thead><tbody>
+        {% for m,v in me.items() %}<tr><td>{{ m }}</td><td>{{ user.currency }} {{ '%.2f'|format(v) }}</td></tr>{% endfor %}
+      </tbody></table>
+    </div>
+  </div>
+</div>
+{% endblock %}

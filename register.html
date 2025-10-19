@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card p-4">
+      <h3>Create Account</h3>
+      <form method="post" class="row g-3">
+        <div class="col-md-6"><label>Email</label><input class="form-control" name="email" type="email" required></div>
+        <div class="col-md-6"><label>Password</label><input class="form-control" name="password" type="password" required></div>
+        <div class="col-md-6">
+          <label class="form-label">Industry</label>
+          <select class="form-select" name="industry">
+            {% for i in industries %}<option value="{{ i }}">{{ i }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-12"><button class="btn btn-primary">Start Free Trial</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
